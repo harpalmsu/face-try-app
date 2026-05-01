@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FaceTry</title>
+    <meta
+      name="description"
+      content="Upload a selfie and preview realistic beauty and facial changes with AI."
+    >
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="FaceTry home">
+          <span class="brand-mark">F</span>
+          <span>
+            <strong>FaceTry</strong>
+            <small>realistic beauty previews</small>
+          </span>
+        </a>
+        <div class="topbar-actions">
+          <span class="model-pill" id="modelStatus">Checking API...</span>
+          <button class="ghost-button" id="clearSessionButton" type="button">Reset</button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="studio-panel" aria-labelledby="studioTitle">
+          <div class="section-heading">
+            <p class="eyebrow">MVP studio</p>
+            <h1 id="studioTitle">Upload one selfie. Generate 20 realistic looks.</h1>
+            <p>
+              FaceTry creates gentle AI previews that keep your identity intact. No login is needed.
+            </p>
+          </div>
+
+          <div class="upload-zone" id="uploadZone">
+            <input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp">
+            <div class="upload-empty" id="uploadEmpty">
+              <span class="upload-icon">+</span>
+              <strong>Choose a face photo</strong>
+              <small>JPEG, PNG, or WebP under 10 MB</small>
+            </div>
+            <img id="originalPreview" class="original-preview" alt="Uploaded original preview">
+          </div>
+
+          <div class="action-row">
+            <button class="primary-button" id="generateAllButton" type="button" disabled>
+              Generate full set
+            </button>
+            <button class="secondary-button" id="pauseButton" type="button" disabled>
+              Stop queue
+            </button>
+          </div>
+
+          <div class="progress-panel" aria-live="polite">
+            <div>
+              <strong id="progressText">Upload a selfie to begin.</strong>
+              <small id="progressDetail">Results are saved in this browser using local storage.</small>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <span id="progressBar"></span>
+            </div>
+          </div>
+
+          <div class="safety-note">
+            <strong>Important</strong>
+            <p>
+              These previews are visual simulations, not medical advice or guaranteed cosmetic results.
+            </p>
+          </div>
+        </section>
+
+        <section class="gallery-panel" aria-labelledby="galleryTitle">
+          <div class="gallery-header">
+            <div>
+              <p class="eyebrow">Gallery</p>
+              <h2 id="galleryTitle">Predefined beauty previews</h2>
+            </div>
+            <div class="gallery-count" id="galleryCount">0 / 20</div>
+          </div>
+
+          <div class="filter-row" id="filterRow" aria-label="Gallery filters"></div>
+          <div class="gallery-grid" id="galleryGrid"></div>
+        </section>
+      </main>
+    </div>
+
+    <dialog class="compare-dialog" id="compareDialog">
+      <div class="dialog-top">
+        <div>
+          <p class="eyebrow">Compare</p>
+          <h2 id="dialogTitle">Preview</h2>
+        </div>
+        <button class="ghost-button" id="closeDialogButton" type="button">Close</button>
+      </div>
+      <div class="compare-grid">
+        <figure>
+          <img id="dialogOriginal" alt="Original uploaded selfie">
+          <figcaption>Original</figcaption>
+        </figure>
+        <figure>
+          <img id="dialogEdited" alt="Generated preview">
+          <figcaption id="dialogEditedCaption">Edited</figcaption>
+        </figure>
+      </div>
+    </dialog>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
